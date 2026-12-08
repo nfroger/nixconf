@@ -198,7 +198,7 @@
         ProxyJump = "play-bastion";
         User = "nicolas";
         ForwardAgent = "yes";
-        RemoteForward = "/run/user/1001/gnupg/S.gpg-agent /Users/nicolas/.gnupg/S.gpg-agent.extra";
+        RemoteForward = "/run/user/1001/gnupg/S.gpg-agent /Users/nicolas/.gnupg/S.gpg-agent";
         ExitOnForwardFailure = "yes";
       };
       "mercury" = {
