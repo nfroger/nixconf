@@ -26,6 +26,7 @@ in
     openbao
     #openldap
     openssl
+    opensshWithKerberos
     opentofu
     packer
     parallel
