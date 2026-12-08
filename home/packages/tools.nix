@@ -14,6 +14,7 @@ in
     dos2unix
     ffmpeg
     glab
+    gh
     gnutar
     imagemagick
     inetutils
