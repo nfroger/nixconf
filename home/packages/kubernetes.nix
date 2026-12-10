@@ -9,6 +9,12 @@
     stern
   ];
 
+  programs.zsh.shellAliases = {
+    k = "kubectl";
+    kcx = "kubeswitch";
+    kns = "kubeswitch ns";
+  };
+
   programs.zsh.initContent =
     let
       kubeswitchZshFiles =
@@ -23,6 +29,9 @@
           '';
     in
     ''
+      source <(kubectl completion zsh)
+      complete -F __start_kubectl k
+
       source ${kubeswitchZshFiles}/share/kubeswitch_init.zsh
       source ${kubeswitchZshFiles}/share/kubeswitch_completion.zsh
     '';

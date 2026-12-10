@@ -10,15 +10,8 @@
     shellAliases = {
       cat = "bat";
       ls = "ls -hN --color=auto --group-directories-first";
-      k = "kubectl";
-      kcx = "kubeswitch";
-      kns = "kubeswitch ns";
       os = "openstack";
     };
-    initContent = ''
-      source <(kubectl completion zsh)
-      complete -F __start_kubectl k
-    '';
     envExtra = ''
       export MANPAGER='sh -c "col -bx | bat -l man -p"'
       export MANROFFOPT="-c";
