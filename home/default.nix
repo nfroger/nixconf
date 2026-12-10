@@ -72,43 +72,50 @@
       format.signOff = true;
       pager.branch = false;
       pull.rebase = true;
+
+      init.defaultBranch = "main";
+      push.autoSetupRemote = true;
+      fetch = {
+        prune = true;
+        pruneTags = true;
+      };
+      rebase = {
+        autoStash = true;
+        autoSquash = true;
+        updateRefs = true;
+      };
+      rerere.enabled = true;
+      diff = {
+        algorithm = "histogram";
+        colorMoved = "plain";
+        mnemonicPrefix = true;
+      };
+      merge.conflictStyle = "zdiff3";
+      commit.verbose = true;
+      branch.sort = "-committerdate";
+      tag.sort = "version:refname";
+      column.ui = "auto";
+      help.autocorrect = "prompt";
     };
-    ignores = [ ".direnv" ];
-    lfs.enable = true;
-    includes = [
-      {
-        condition = "gitdir:~/Documents/cri/";
-        contents = {
-          user = {
-            email = "nico@cri.epita.fr";
-          };
-        };
-      }
-      {
-        condition = "gitdir:~/Documents/forge/";
-        contents = {
-          user = {
-            email = "nico@cri.epita.fr";
-          };
-        };
-      }
-      {
-        condition = "gitdir:~/Documents/teachings/";
-        contents = {
-          user = {
-            email = "nico@cri.epita.fr";
-          };
-        };
-      }
-      {
-        condition = "gitdir:~/Documents/epita/";
-        contents = {
-          user = {
-            email = "nicolas.froger@epita.fr";
-          };
-        };
-      }
+    ignores = [
+      ".direnv"
+      ".DS_Store"
+      "*.swp"
+      ".claude/settings.local.json"
     ];
+    lfs.enable = true;
+    includes =
+      map
+        (dir: {
+          condition = "gitdir:~/Documents/${dir}/";
+          contents.user.email = "nico@cri.epita.fr";
+        }) [ "cri" "forge" "teachings" ]
+      ++ [
+        {
+          condition = "gitdir:~/Documents/epita/";
+          contents.user.email = "nicolas.froger@epita.fr";
+        }
+      ];
   };
 
   programs.ssh = {
