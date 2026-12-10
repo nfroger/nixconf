@@ -128,6 +128,25 @@
             );
           in
           lib.genAttrs hostNames darwinSystem;
+
+        # Standalone home-manager configurations, for machines not managed by
+        # this flake (e.g. Ubuntu devboxes). Usage:
+        #   home-manager switch --flake .#<name>
+        homeConfigurations =
+          let
+            system = "x86_64-linux";
+            homeConfiguration =
+              name:
+              home-manager.lib.homeManagerConfiguration {
+                inherit (pkgset system) pkgs;
+                extraSpecialArgs = inputs;
+                modules = [ (./. + "/hosts/home/${name}/home.nix") ];
+              };
+            names = builtins.attrNames (
+              lib.filterAttrs (n: v: v == "directory") (builtins.readDir ./hosts/home)
+            );
+          in
+          lib.genAttrs names homeConfiguration;
       };
 
       multiSystemOutputs = eachDefaultSystem (
