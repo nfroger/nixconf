@@ -2,6 +2,10 @@
 
 {
   services.displayManager.gdm.enable = true;
+  # Without a saved session, GDM falls back to gnome.desktop, which doesn't
+  # exist here, and then picks its own gnome-greeter.desktop
+  # (gnome-session isn't in the user's PATH, so the login loops).
+  services.displayManager.defaultSession = "sway";
 
   fonts.fontDir.enable = true;
   fonts.packages = with pkgs; [
