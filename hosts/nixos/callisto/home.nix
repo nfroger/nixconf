@@ -33,5 +33,5 @@ in
       genWorkspaceAssign "DP-1" [ "11" ] ++ genWorkspaceAssign "DP-2" (builtins.genList (x: x + 1) 5);
   };
 
-  programs.ssh.matchBlocks."fw-cri".hostname = lib.mkForce "10.201.5.2";
+  programs.ssh.settings."fw-cri".HostName = lib.mkForce "10.201.5.2";
 }
