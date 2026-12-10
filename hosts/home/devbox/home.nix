@@ -27,6 +27,9 @@
     stateVersion = "26.11";
   };
 
+  # Ghostty sends TERM=xterm-ghostty over SSH, which Ubuntu's terminfo lacks.
+  home.packages = [ pkgs.ghostty.terminfo ];
+
   targets.genericLinux.enable = true;
   programs.home-manager.enable = true;
 
