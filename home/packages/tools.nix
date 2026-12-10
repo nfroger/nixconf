@@ -16,6 +16,8 @@ in
     glab
     gh
     gnutar
+    herdr
+    herdr-core
     imagemagick
     inetutils
     ipcalc
