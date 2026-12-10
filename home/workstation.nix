@@ -79,6 +79,13 @@
       RemoteForward = "/run/user/1001/gnupg/S.gpg-agent /Users/nicolas/.gnupg/S.gpg-agent";
       ExitOnForwardFailure = "yes";
     };
+    # Devbox with its own local keys (see hosts/home/nico-dev-2): no agent
+    # forwarding, so AI agents keep working when no session is open.
+    "forge-dev2" = {
+      HostName = "nico-dev-2.cri_playground.openstack.epita.fr";
+      ProxyJump = "play-bastion";
+      User = "nicolas";
+    };
     "mercury" = {
       HostName = "10.10.220.10";
       User = "nicolas";
