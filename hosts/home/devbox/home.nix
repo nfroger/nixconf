@@ -36,7 +36,7 @@
   # TODO: fingerprint of the devbox signing subkey (shared by all devboxes, or
   # override per machine). The trailing "!" makes gpg
   # use exactly this subkey instead of picking the newest one.
-  programs.git.signing.key = "REPLACE-WITH-DEVBOX-SUBKEY-FINGERPRINT!";
+  programs.git.signing.key = "0xDD1DB477BFBFBDF4!";
 
   # No desktop on this VM; only used if a GPG operation still asks for a passphrase.
   services.gpg-agent.pinentry.package = pkgs.pinentry-curses;
