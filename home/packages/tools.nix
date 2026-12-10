@@ -21,7 +21,6 @@ in
     ipcalc
     jq
     minicom
-    minio-client
     mtr
     openbao
     #openldap
