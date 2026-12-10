@@ -5,9 +5,13 @@
   programs.claude-code = {
     enable = true;
     mcpServers = {
-      GitLab = {
+      "gitlab-epita-forge" = {
         type = "http";
         url = "https://gitlab.cri.epita.fr/api/v4/mcp";
+      };
+      "gitlab-kektus" = {
+        type = "http";
+        url = "https://gitlab.kektus.xyz/api/v4/mcp";
       };
     };
   };
