@@ -154,8 +154,14 @@ in
     };
   };
 
+  # Bind waybar and kanshi to sway's session target instead of
+  # graphical-session.target: HM stops sway-session.target when sway exits, so
+  # they stop cleanly and get pulled in again on the next login.
+  wayland.systemd.target = "sway-session.target";
+
   programs.waybar = {
     enable = true;
+    systemd.enable = true;
     settings = [
       {
         layer = "top";
