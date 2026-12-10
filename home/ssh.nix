@@ -5,6 +5,7 @@
   # network gear, personal machines) live in ./workstation.nix.
   programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
     settings = {
       "*" = {
         ForwardAgent = "no";

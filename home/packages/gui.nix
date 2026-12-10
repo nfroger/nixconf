@@ -16,7 +16,7 @@ in
     gnumeric
     inkscape
     jellyfin-mpv-shim
-    jetbrains.idea
+    intellij-idea
     libreoffice
     slack
     spotify

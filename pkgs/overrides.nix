@@ -2,7 +2,7 @@
 
 final: prev: {
   inherit (pkgsUnstable)
-    jetbrains
+    intellij-idea
     llama-cpp
     ;
 }

@@ -29,7 +29,7 @@ in
         modifier = "Mod4";
         menu = "${pkgs.bemenu}/bin/bemenu-run -l 10 -i -p '>' -m -1 -n --fn 'Overpass Mono 11'";
         startup = [
-          { command = "${pkgs.xfce.thunar}/bin/thunar --daemon"; }
+          { command = "${pkgs.thunar}/bin/thunar --daemon"; }
           { command = "${pkgs.mako}/bin/mako"; }
           { command = "systemctl --user import-environment XDG_SESSION_TYPE XDG_CURRENT_DESKTOP"; }
           { command = "dbus-update-activation-environment WAYLAND_DISPLAY"; }

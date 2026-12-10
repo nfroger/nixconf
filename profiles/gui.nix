@@ -23,8 +23,6 @@
     pavucontrol
     libva
     libva-utils
-    gtk-engine-murrine
-    gtk_engines
     gsettings-desktop-schemas
     xdg-utils
     thunar

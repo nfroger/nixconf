@@ -7,7 +7,11 @@
     ../../../profiles/core.nix
     ../../../profiles/laptop.nix
 
-    nixos-hardware.nixosModules.common-cpu-intel-sandy-bridge
+    # `common-cpu-intel-sandy-bridge` was dropped upstream (nixos-hardware#992);
+    # it was just cpu-only + the generic intel GPU module, with the two
+    # Sandy Bridge specific knobs set below.
+    nixos-hardware.nixosModules.common-cpu-intel-cpu-only
+    nixos-hardware.nixosModules.common-gpu-intel
     nixos-hardware.nixosModules.common-pc-laptop
     nixos-hardware.nixosModules.common-pc-laptop-ssd
   ];
@@ -29,6 +33,10 @@
   ];
   boot.extraModulePackages = with config.boot.kernelPackages; [ tp_smapi ];
   hardware.enableRedistributableFirmware = true;
+
+  # Enables RC6, RC6p and RC6pp; the last two are Sandy Bridge only.
+  boot.kernelParams = [ "i915.enable_rc6=7" ];
+  hardware.intelgpu.vaapiDriver = "intel-vaapi-driver";
 
   networking.hostName = "ceres";
 

@@ -18,17 +18,19 @@
     };
   };
 
-  services.kanshi.profiles = {
-    normal = {
-      outputs = [
+  services.kanshi.settings = [
+    {
+      profile.name = "normal";
+      profile.outputs = [
         {
           criteria = "eDP-1";
           status = "enable";
         }
       ];
-    };
-    dockedWork = {
-      outputs = [
+    }
+    {
+      profile.name = "dockedWork";
+      profile.outputs = [
         {
           criteria = "eDP-1";
           position = "2560,360";
@@ -39,6 +41,6 @@
           scale = 1.5;
         }
       ];
-    };
-  };
+    }
+  ];
 }

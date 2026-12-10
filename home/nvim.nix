@@ -3,6 +3,8 @@
 {
   programs.neovim = {
     enable = true;
+    withPython3 = true;
+    withRuby = false;
     vimAlias = true;
     withNodeJs = true; # required by coc
     coc = {

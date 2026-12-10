@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
   imports = [
@@ -56,11 +56,13 @@
     gtk3.extraConfig = {
       gtk-cursor-theme-name = "capitaine-cursors";
     };
+    gtk4.theme = config.gtk.theme;
   };
 
   home = {
     packages = with pkgs; [ capitaine-cursors ];
     pointerCursor = {
+      enable = true;
       package = pkgs.capitaine-cursors;
       name = "capitaine-cursors";
       x11.enable = true;
