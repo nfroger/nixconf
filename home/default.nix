@@ -5,6 +5,7 @@
 
 {
   imports = [
+    ./claude-code.nix
     ./git.nix
     ./gpg.nix
     ./nvim.nix

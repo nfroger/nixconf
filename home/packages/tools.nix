@@ -4,7 +4,6 @@
   home.packages = with pkgs; [
     ansible
     awscli2
-    claude-code
     coreutils
     dive
     dos2unix
