@@ -51,8 +51,8 @@
     enable = true;
     enableSshSupport = true;
     enableZshIntegration = true;
-    defaultCacheTtl = 60;
-    maxCacheTtl = 120;
+    defaultCacheTtl = 600;
+    maxCacheTtl = 3600;
   };
   home.sessionVariablesExtra = ''
     export SSH_AUTH_SOCK="$(${config.programs.gpg.package}/bin/gpgconf --list-dirs agent-ssh-socket)"
