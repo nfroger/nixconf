@@ -35,7 +35,10 @@
         colorMoved = "plain";
         mnemonicPrefix = true;
       };
-      merge.conflictStyle = "zdiff3";
+      merge = {
+        ff = "only";
+        conflictStyle = "zdiff3";
+      };
       commit.verbose = true;
       branch.sort = "-committerdate";
       tag.sort = "version:refname";
